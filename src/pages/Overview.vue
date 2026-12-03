@@ -22,8 +22,9 @@ const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.i
     </section>
     <div class="overview-grid">
       <section class="panel"><h2>今日工作</h2><p>{{ meta.scenario }}</p><ol class="inline-list"><li v-for="step in meta.playbook.slice(0, 3)" :key="step">{{ step }}</li></ol></section>
-      <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} 条{{ meta.unit }} · {{ app.state.runs.length }} 份演算 · {{ app.state.handoffs.length }} 份已签发交接凭证</p>
-        <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink>
+      <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} 条{{ meta.unit }} · {{ app.state.runs.length }} 份演算 · {{ app.state.handoffs.length }} 份已签发交接凭证<template v-if="app.state.trial"> · 试玩版第 {{ app.state.trial.version }} 版（{{ app.state.trial.rules.length }} 条规则）</template></p>
+        <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink><br />
+        <RouterLink class="app-link" to="/records">在{{ meta.modules[1] }}选择最少试玩规则</RouterLink>
       </section>
     </div>
   </main>

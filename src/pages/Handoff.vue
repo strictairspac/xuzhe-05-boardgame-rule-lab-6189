@@ -27,6 +27,7 @@ function choose(id: string) {
         <section class="panel"><h2>演算历史</h2><div class="run-list">
           <button v-for="row in app.state.runs" :key="row.id" class="run-choice" :aria-pressed="run.id === row.id" @click="choose(row.id)">
             <strong>{{ row.scenario }}</strong><small>{{ rowTime(row.at) }} · {{ row.inputs.length }} 条输入</small>
+            <span v-if="row.trialRef" class="run-edition-ref" data-testid="handoff-trial-ref">试玩版第 {{ row.trialRef.version }} 版 · 冻结规则推演</span>
           </button>
         </div></section>
         <section class="panel">
